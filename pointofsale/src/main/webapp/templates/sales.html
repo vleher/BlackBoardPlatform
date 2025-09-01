@@ -1,0 +1,44 @@
+<div ng-controller="SalesController as sc">
+
+    <div style="float: right; clear: none">
+        <button ng-click="sc.getSales()">Get All Sales Orders</button>
+        <div>All Sales ({{sc.sales.length}})</div>
+        <div ng-repeat="p in sc.sales" class="div-table">
+            <div class="div-table-row" ng-click="sc.selectSalesOrder(p)">
+                <span class="div-table-col">{{p.id}}</span>
+                <span class="div-table-col">{{p.customer}}</span>
+                <span class="div-table-col">{{p.total|currency}}</span>
+            </div>
+        </div>
+    </div>
+
+    <div style="float:left; clear: none; max-width: 60%">
+        <button ng-click="sc.newsale()">New Sale</button>
+        <div>
+            <span>Order Id: </span><span>{{sc.order.id}}</span>
+        </div>
+
+        <div>
+            <span>Add Item :</span>
+            <input type="text" ng-model="sc.searchquery">
+            <button ng-click="sc.addItem()">Add</button>
+        </div>
+
+        <div class="div-table sales-items">
+            <div ng-repeat="item in sc.order.items" class="div-table-row">
+                <span class="div-table-col">{{item.id}}</span>
+                <span class="div-table-col">{{item.name}}</span>
+                <span class="div-table-col">{{item.price|currency}}</span>
+            </div>
+        </div>
+
+        <div>
+            <span>Total:</span><span>{{sc.order.total|currency}}</span>
+        </div>
+
+        <div>
+            <button ng-click="sc.saveorder()">Save</button>
+        </div>
+    </div>
+
+</div>

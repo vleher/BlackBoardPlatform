@@ -1,0 +1,37 @@
+<script type="text/javascript" src="js/posinventory.controller.js"></script>
+
+<div ng-controller="InventoryController as ic">
+    <div class="productentry div-table">
+        <div class="div-table-row">
+            <span class="div-table-col">Product Name: </span><input class="div-table-col" type="text" ng-model="ic.product.name">
+        </div>
+        <div class="div-table-row">
+            <span class="div-table-col">Description: </span><input class="div-table-col" type="text" ng-model="ic.product.description">
+        </div>
+        <div class="div-table-row">
+            <span class="div-table-col">Cost: </span><input class="div-table-col" type="number" ng-model="ic.product.cost" ng-pattern="/^[0-9]+(\.[0-9]{1,2})?$/">
+        </div>
+        <div class="div-table-row">
+            <span class="div-table-col">Price: </span><input class="div-table-col" type="number" ng-model="ic.product.price" ng-pattern="/^[0-9]+(\.[0-9]{1,2})?$/">
+        </div>
+        <div class="div-table-row">
+            <button class="div-table-col" ng-click="ic.addProduct()">Add/Update</button>
+        </div>
+    </div>
+
+    <div>
+        <button ng-click="ic.getAllProducts()">Display All Products</button>
+        <div class="producttable">
+            <div>All Products ({{ic.allProducts.length}})</div>
+            <div ng-repeat="p in ic.allProducts" class="div-table">
+                <div class="div-table-row" ng-click="ic.selectProduct(p)">
+                    <span class="div-table-col">{{p.name}}</span>
+                    <span class="div-table-col">{{p.id}}</span>
+                    <span class="div-table-col">{{p.cost| currency}}</span>
+                    <span class="div-table-col">{{p.price| currency}}</span>
+                    <span class="div-table-col">{{p.description}}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

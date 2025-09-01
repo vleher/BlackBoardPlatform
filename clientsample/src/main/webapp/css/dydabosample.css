@@ -1,0 +1,58 @@
+/*
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+*/
+/*
+    Created on : Mar 19, 2017, 3:06:23 PM
+    Author     : viswadas leher <vleher@gmail.com>
+*/
+
+.productarea {
+    margin: 1em;
+    float: left;
+    clear: none;
+    width: 72%;
+}
+
+.productlisting {
+    min-width: 10em;
+    min-height: 10em;
+
+    max-width: 30em;
+    border: 1px black solid;
+    float: left;
+    clear: none;
+    margin: 1em;
+}
+
+.productlisting img {
+    max-height: 10em;
+    max-width: 30em;
+}
+
+.editProductArea {
+    float: left;
+    clear:both;
+    margin: 1em;
+    max-width: 22%;
+}
+
+.div-table {
+    display:table;
+    width:auto;
+    background-color:#eee;
+    border:1px solid  #666666;
+    border-spacing:5px;/*cellspacing:poor IE support for  this*/
+}
+.div-table-row {
+    display:table-row;
+    width:auto;
+    clear:both;
+}
+.div-table-col {
+    float:left;/*fix for  buggy browsers*/
+    display:table-column;
+    width: auto;
+    min-width:160px;
+}

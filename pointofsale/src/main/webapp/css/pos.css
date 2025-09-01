@@ -1,0 +1,50 @@
+.menu {
+    float: left;
+    min-width: 10%;
+    min-height: 100%;
+}
+
+.menu button {
+    float: left;
+    clear: both;
+    margin: 1em;
+    padding: 0.5em 2em;
+    width: 80%;
+}
+
+.productentry {
+    float:right;
+    margin: 1em;
+}
+
+.productentry div {
+    margin: 10px;
+}
+
+.producttable {
+    margin: 2em 1em;
+}
+
+.sales-items {
+    margin: 2em 0;
+    width: 80%;
+}
+
+.div-table {
+    display:table;
+    width:auto;
+    background-color:#eee;
+    border:1px solid  #666666;
+    border-spacing:5px;/*cellspacing:poor IE support for  this*/
+}
+.div-table-row {
+    display:table-row;
+    width:auto;
+    clear:both;
+}
+.div-table-col {
+    float:left;/*fix for  buggy browsers*/
+    display:table-column;
+    width: auto;
+    min-width:160px;
+}

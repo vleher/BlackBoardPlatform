@@ -1,0 +1,48 @@
+group 'com.dydabo'
+version '1.0.0'
+
+// Apply the java plugin to add support for Java
+apply plugin: 'java'
+apply plugin: 'war'
+
+// Apply the application plugin to add support for building an application
+apply plugin: 'maven'
+apply from: 'https://raw.github.com/akhikhl/gretty/master/pluginScripts/gretty.plugin'
+
+sourceCompatibility = 1.8
+
+// In this section you declare where to find the dependencies of your project
+repositories {
+    // Use jcenter for resolving your dependencies.
+    // You can declare any Maven/Ivy/file repository here.
+    mavenLocal()
+    mavenCentral()
+    jcenter()
+}
+
+dependencies {
+    // This dependency is found on compile classpath of this component and consumers.
+    compile 'com.dydabo:blackboard:0.1.0'
+
+    compile 'javax.servlet:javax.servlet-api:3.1.0'
+    compile 'com.google.code.gson:gson:2.8.0'
+
+    // Use TestNG framework, also requires calling test.useTestNG() below
+    testCompile 'org.testng:testng:6.10'
+}
+
+uploadArchives {
+    repositories {
+        mavenLocal()
+    }
+}
+
+// Define the main class for the application
+//mainClassName = 'App'
+
+// Use TestNG for unit tests
+test.useTestNG()
+
+gretty {
+    contextPath = "/"
+}

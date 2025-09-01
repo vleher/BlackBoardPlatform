@@ -1,0 +1,29 @@
+<script type="text/javascript" src="../js/possalesorder.controller.js"></script>
+
+<div ng-controller="SalesOrderController as sc">
+    <div>
+        <span>Order Id: </span><span>{{sc.order.id}}</span>
+    </div>
+
+    <div>
+        <span>Add Item :</span>
+        <input type="text" ng-model="sc.searchquery">
+        <button ng-click="sc.addItem()">Add</button>
+    </div>
+
+    <div class="div-table sales-items">
+        <div ng-repeat="item in sc.order.items" class="div-table-row">
+            <span class="div-table-col">{{item.id}}</span>
+            <span class="div-table-col">{{item.name}}</span>
+            <span class="div-table-col">{{item.price| currency}}</span>
+        </div>
+    </div>
+
+    <div>
+        <span>Total:</span><span ng-model="{{sc.order.total}}"></span>
+    </div>
+
+    <div>
+        <button ng-click="sc.saveorder()">Save</button>
+    </div>
+</div>

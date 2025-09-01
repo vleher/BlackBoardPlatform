@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>DyDaBo Sample Application</title>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <script src="//ajax.googleapis.com/ajax/libs/angularjs/1.6.1/angular.min.js"></script>
+        <script src="//ajax.googleapis.com/ajax/libs/angularjs/1.6.1/angular-sanitize.js"></script>
+        <script src="js/dydabosample.js"></script>
+        <link rel="stylesheet" type="text/css" href="css/dydabosample.css">
+    </head>
+    <body ng-app="dydabosample">
+        <h2> DyDaBo Sample Application </h2>
+        <div ng-controller="HomePageController as hc">
+
+            <div class="editProductArea">
+                <form>
+                    <div class="div-table">
+                        <div class="div-table-row" style="font-size: large; font-weight: 500">Add a new Product</div>
+                        <div class="div-table-row">
+                            <div class="div-table-col">Product Name: </div>
+                            <input class="div-table-col" name="productName" ng-model="hc.product.productName">
+                        </div>
+                        <div class="div-table-row">
+                            <span class="div-table-col">Product Title: </span>
+                            <input class="div-table-col" name="productTitle" ng-model="hc.product.productTitle">
+                        </div>
+                        <div class="div-table-row">
+                            <span class="div-table-col">Product Description: </span>
+                            <textarea class="div-table-col" type="text" name="productDesc" ng-model="hc.product.productDesc"></textarea>
+                        </div>
+                        <div class="div-table-row">
+                            <span class="div-table-col">Product Price: </span>
+                            <input type="number" class="div-table-col" name="productPrice" ng-pattern="/^[0-9]+(\.[0-9]{1,2})?$/"
+                                   ng-model="hc.product.price">
+                        </div>
+                        <div class="div-table-row">
+                            <span class="div-table-col">Image URL: </span>
+                            <input class="div-table-col" name="imageUrl" ng-model="hc.product.imageURL">
+                        </div>
+                    </div>
+                    <div class="div-table" style="margin-top: 2em;">
+                        <div class="div-table-row">Seller Info</div>
+                        <div ng-repeat="s in hc.product.sellers">
+                            <div class="div-table-row">
+                                <span class="div-table-col">Name: </span>
+                                <input class="div-table-col" name="sellerName" ng-model="s.name">
+                            </div>
+                            <div class="div-table-row">
+                                <span class="div-table-col">Email: </span>
+                                <input class="div-table-col" name="sellerName" ng-model="s.emailAddress">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="div-table" style="margin-top: 2em;">
+                        <div class="div-table-row">
+                            <span class="div-table-col">
+                                <button  style="margin: 0.3em;" ng-click="hc.saveProduct()">Add Product</button>
+                            </span>
+                            <span class="div-table-col">
+                                <button style="margin: 0.3em;" ng-click="hc.updateProduct()">Update Product</button>
+                            </span>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="productarea">
+                <div style="font-weight: 600; font-size: 1.3em;">Products for Sale ({{hc.prodList.length}})</div>
+                <div style="margin: 1em;">
+                    <span>Title: </span><input type="text" name="searchtitle" ng-model="hc.searchtitle.text" ng-change="hc.searchTitle()">
+                    <div style="margin: 1em 0">
+                        <input type="number" name="startprice" style="max-width: 4em" ng-model="hc.startprice.text" ng-change="hc.searchPrice()">
+                        <span> &lt;= Price &lt; </span>
+                        <input type="number" name="endprice" style="max-width: 4em" ng-model="hc.endprice.text" ng-change="hc.searchPrice()">
+                    </div>
+                </div>
+                <div>
+                    <div ng-repeat="p in hc.prodList">
+                        <div class="productlisting" ng-click="hc.prodSelect(p)">
+                            <div><img src="{{p.imageURL}}" alt="Image URL for the product"/></div>
+                            <div>
+                                <div style="font-weight: 600">{{p.productName}}</div>
+                                <div>{{p.productTitle}}</div>
+                                <div>{{p.productDesc}}</div>
+                                <div><span>Price:</span> {{p.price|currency }}</div>
+                                <div>Sellers:
+                                    <div style="padding-left: 1em;" ng-repeat="s in p.sellers">{{s.name}} </div>
+                                </div>
+                                <div>Custom Pricing:
+                                    <div style="padding-left: 1em;" ng-repeat="(k, v) in p.customPrices">{{k}}: {{v|currency}}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+            <div style="clear: both;">
+                <br><hr/>
+                {{hc.product}}
+                <hr/>
+                {{hc.prodList}}</div>
+        </div>
+
+    </body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Point of Sale</title>
+        <link rel="stylesheet" type="text/css" href="css/pos.css">
+        <script src="//ajax.googleapis.com/ajax/libs/angularjs/1.6.4/angular.min.js"></script>
+        <script src="//ajax.googleapis.com/ajax/libs/angularjs/1.6.4/angular-sanitize.min.js"></script>
+        <script src="//ajax.googleapis.com/ajax/libs/angularjs/1.6.4/angular-route.min.js"></script>
+        <script type="text/javascript" src="js/pos.js"></script>
+        <script type="text/javascript" src="js/posmenu.controller.js"></script>
+        <script type="text/javascript" src="js/posinventory.controller.js"></script>
+        <script type="text/javascript" src="js/possales.controller.js"></script>
+    </head>
+    <body ng-app="PointOfSale">
+        <h2>Point of Sale</h2>
+        <div ng-controller="MenuController as mc">
+            <div class="menu">
+                <button ng-click="mc.home()">Home</button>
+                <button ng-click="mc.newsale()">Make a Sale</button>
+                <button ng-click="mc.inventory()">Inventory</button>
+                <button ng-click="mc.sales()">Sales</button>
+                <button ng-click="mc.purchaseorders()">Purchase Orders</button>
+                <button ng-click="mc.customers()">Customers</button>
+                <button ng-click="mc.reports()">Reports</button>
+            </div>
+
+            <div ng-view>
+            </div>
+        </div>
+
+    </body>
+</html>
